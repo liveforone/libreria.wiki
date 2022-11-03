@@ -82,10 +82,10 @@ public ItemResponse entityToDtoDetail(Item item) {
 String user = principal.getName();
 Map<String, Object> map = new HashMap<>();
 
-Item entity = itemService.getItemEntity(id);
-String writer = entity.getUsers().getEmail();
+Item entity = itemService.getItemEntity(id);  //엔티티 직접리턴
+String writer = entity.getUsers().getEmail();  //엔티티에서 작성자(유저) 추출
 
-ItemResponse item = itemService.getDetail(id);
+ItemResponse item = itemService.getDetail(id);  //dto리턴
 
 map.put("user", user);
 map.put("body", item);
